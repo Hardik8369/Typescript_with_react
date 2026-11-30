@@ -1,172 +1,524 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap");
+
+:root {
+    --bg-1: #0f0c29;
+    --bg-2: #302b63;
+    --bg-3: #24243e;
+    --card: rgba(255, 255, 255, 0.06);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text: #f4f1ff;
+    --muted: #a8a3c7;
+    --amber: #fcba29;
+    --green: #10a95b;
+    --red: #ec5d49;
+    --purple: #7a5ea7;
+    --cyan: #11b5e5;
+}
+
 * {
     box-sizing: border-box;
 }
 
 body {
     margin: 0;
-    font-family: "Hanken Grotesk", Arial, sans-serif;
-    background-color: #262626;
-    color: #D9D9D9;
-    padding: 20px;
-    height: 100vh;
+    min-height: 100vh;
+    font-family: "Poppins", Arial, sans-serif;
+    color: var(--text);
+    background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+    background-attachment: fixed;
+    padding: 20px 16px 40px;
 }
+
+button {
+    font-family: inherit;
+}
+
+/* ---------- Layout ---------- */
 
 main {
     display: flex;
     flex-direction: column;
     align-items: center;
+    width: 100%;
+    max-width: 580px;
+    margin: 0 auto;
+    padding: 24px 20px 28px;
+    background: var(--card);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.5s ease both;
 }
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.85);
+        opacity: 0;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ---------- Header ---------- */
 
 header {
     text-align: center;
 }
 
 header > h1 {
-    font-size: 1.25rem;
-    font-weight: 500;
-    color: #F9F4DA;
+    margin: 0 0 6px;
+    font-size: 1.7rem;
+    font-weight: 800;
+    background: linear-gradient(90deg, var(--amber), #ff7eb3, var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 header > p {
-    font-size: 0.875rem;
-    max-width: 350px;
-    color: #8E8E8E;
+    margin: 0 auto;
+    max-width: 380px;
+    font-size: 0.85rem;
+    color: var(--muted);
 }
+
+.player-name {
+    margin: 14px 0 0;
+    padding: 4px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--amber);
+    background: rgba(252, 186, 41, 0.12);
+    border: 1px solid rgba(252, 186, 41, 0.35);
+    border-radius: 999px;
+}
+
+/* ---------- Start screen ---------- */
+
+main.start-screen {
+    justify-content: center;
+    text-align: center;
+    gap: 14px;
+    padding: 40px 24px 36px;
+    margin-top: 6vh;
+}
+
+.hero-logo {
+    font-size: 3.6rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.start-screen h1 {
+    margin: 0;
+    font-size: 2.3rem;
+    font-weight: 800;
+    line-height: 1.1;
+    background: linear-gradient(90deg, var(--amber), #ff7eb3, var(--cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.start-screen .tagline {
+    max-width: 400px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.feature-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.feature-pills span {
+    padding: 6px 12px;
+    font-size: 0.78rem;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+}
+
+.name-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: 10px;
+}
+
+.name-input {
+    width: 100%;
+    max-width: 300px;
+    height: 50px;
+    padding: 0 16px;
+    font-size: 1rem;
+    font-family: inherit;
+    text-align: center;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.name-input::placeholder {
+    color: var(--muted);
+}
+
+.name-input:focus {
+    outline: none;
+    border-color: var(--amber);
+    box-shadow: 0 0 0 4px rgba(252, 186, 41, 0.2);
+}
+
+.player-info {
+    margin: 0;
+    max-width: 320px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--amber);
+}
+
+.play-button {
+    width: 100%;
+    max-width: 300px;
+    height: 52px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, #10a95b, #0fd17a);
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 24px rgba(16, 169, 91, 0.4);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.play-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(16, 169, 91, 0.55);
+}
+
+.play-button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+.play-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+    box-shadow: none;
+}
+
+/* ---------- Scoreboard ---------- */
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    width: 100%;
+    margin-top: 14px;
+}
+
+.scoreboard > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 4px;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--card-border);
+    border-radius: 14px;
+}
+
+.score-label {
+    font-size: 0.68rem;
+    color: var(--muted);
+}
+
+.score-value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--text);
+}
+
+/* ---------- Game status ---------- */
 
 section.game-status {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    color: #F9F4DA;
     width: 100%;
-    max-width: 350px;
-    min-height: 60px;
-    border-radius: 4px;
-    margin-block: 30px;
+    min-height: 64px;
+    margin-block: 18px;
+    padding: 8px 12px;
+    text-align: center;
+    border-radius: 14px;
+    color: #fff;
 }
 
 section.game-status.won {
-    background-color: #10A95B;
+    background: linear-gradient(90deg, #10a95b, #0fd17a);
+    animation: pop 0.35s ease both;
 }
 
 section.game-status.lost {
-    background-color: #BA2A2A;
+    background: linear-gradient(90deg, #ba2a2a, #ec5d49);
+    animation: pop 0.35s ease both;
 }
 
 section.game-status.farewell {
-    background-color: #7A5EA7;
-    border: 1px dashed #323232;
+    background: rgba(122, 94, 167, 0.55);
+    border: 1px dashed rgba(255, 255, 255, 0.35);
+    animation: pop 0.35s ease both;
 }
 
 section.game-status > p {
-    margin: 5px;
+    margin: 3px;
+    font-size: 0.9rem;
 }
 
 section.game-status > p.farewell-message {
     font-style: italic;
-    font-weight: 400;
+    font-weight: 500;
 }
 
 section.game-status > h2 {
-    font-size: 1.25rem;
-    margin: 5px
+    margin: 3px;
+    font-size: 1.3rem;
 }
+
+/* ---------- Question ---------- */
+
+.question-card {
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 16px 18px;
+    text-align: center;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid var(--card-border);
+    border-left: 4px solid var(--amber);
+    border-radius: 14px;
+}
+
+.question-text {
+    margin: 0 0 6px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.question-hint {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--amber);
+}
+
+/* ---------- Language chips ---------- */
 
 section.language-chips {
     display: flex;
     flex-wrap: wrap;
-    gap: 5px;
     justify-content: center;
-    max-width: 350px;
-    margin-bottom: 36px;
+    gap: 6px;
+    max-width: 440px;
+    margin-bottom: 28px;
 }
 
 span.chip {
-    border-radius: 3px;
-    padding: 4.5px;
     position: relative;
+    padding: 5px 10px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-radius: 999px;
+    transition: transform 0.2s;
 }
 
-/* Dimmed overlay with skull on "lost" languages */
 span.chip.lost::before {
     content: "💀";
     position: absolute;
+    top: 0;
+    left: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 100%;
     width: 100%;
+    height: 100%;
     font-size: 0.85rem;
-    top: 0;
-    left: 0;
-    background-color: rgba(0, 0, 0, 0.7);
+    background: rgba(0, 0, 0, 0.72);
+    border-radius: 999px;
 }
+
+/* ---------- Word ---------- */
 
 section.word {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 2px;
-    margin-bottom: 20px;
+    gap: 6px;
+    margin-bottom: 28px;
 }
 
 section.word > span {
-    height: 40px;
-    width: 40px;
-    background-color: #323232;
     display: flex;
-    justify-content: center;
     align-items: center;
-    font-size: 1.125rem;
-    border-bottom: 1px solid #F9F4DA;
+    justify-content: center;
+    width: clamp(28px, 8vw, 44px);
+    height: clamp(36px, 10vw, 52px);
+    font-size: clamp(1rem, 4vw, 1.4rem);
+    font-weight: 700;
+    color: var(--text);
+    background: rgba(0, 0, 0, 0.35);
+    border-bottom: 3px solid var(--amber);
+    border-radius: 8px 8px 0 0;
 }
 
 section.word > span.missed-letter {
-    color: #EC5D49;
+    color: var(--red);
+    border-bottom-color: var(--red);
 }
+
+/* ---------- Keyboard ---------- */
 
 section.keyboard {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
     justify-content: center;
-    max-width: 450px;
-    margin-bottom: 36px;
+    gap: 8px;
+    max-width: 460px;
+    margin-bottom: 26px;
 }
 
 section.keyboard > button {
-    height: 35px;
-    width: 35px;
-    background-color: #FCBA29;
-    border: 1px solid #D7D7D7;
-    border-radius: 3px;
+    width: 40px;
+    height: 42px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #1b1530;
+    background: var(--amber);
+    border: none;
+    border-radius: 10px;
     cursor: pointer;
+    box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+    transition: transform 0.1s, filter 0.15s;
+}
+
+section.keyboard > button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+section.keyboard > button:active:not(:disabled) {
+    transform: translateY(1px);
+    box-shadow: none;
 }
 
 section.keyboard > button.correct {
-    background-color: #10A95B;
+    color: #fff;
+    background: var(--green);
 }
 
 section.keyboard > button.wrong {
-    background-color: #EC5D49;
+    color: #fff;
+    background: var(--red);
 }
 
 section.keyboard > button:disabled {
     cursor: not-allowed;
-    opacity: 0.5
+    opacity: 0.45;
 }
 
+/* ---------- Buttons ---------- */
+
 button.new-game {
-    background-color: #11B5E5;
-    border: 1px solid #D7D7D7;
-    border-radius: 4px;
-    width: 225px;
-    height: 40px;
-    padding: 6px 12px;
     display: block;
+    width: 100%;
+    max-width: 300px;
+    height: 48px;
     margin-inline: auto;
+    font-size: 1rem;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(90deg, var(--cyan), #6c5ce7);
+    border: none;
+    border-radius: 14px;
     cursor: pointer;
+    box-shadow: 0 8px 24px rgba(17, 181, 229, 0.35);
+    transition: transform 0.15s;
+    animation: pop 0.3s ease both;
 }
+
+button.new-game:hover {
+    transform: translateY(-2px);
+}
+
+.controls {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.control-button {
+    width: 120px;
+    height: 40px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+
+.control-button:hover:not(:disabled) {
+    transform: translateY(-2px);
+    filter: brightness(1.1);
+}
+
+.control-button.hint {
+    color: #1b1530;
+    background: var(--amber);
+}
+
+.control-button.exit {
+    color: #fff;
+    background: var(--red);
+}
+
+.control-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.45;
+}
+
+/* ---------- Accessibility ---------- */
 
 .sr-only {
     position: absolute;
@@ -180,117 +532,248 @@ button.new-game {
     border: 0;
 }
 
-.question-card {
-    text-align: center;
-    margin: 12px 0 20px;
+/* ---------- Small screens ---------- */
+
+@media (max-width: 480px) {
+    main {
+        padding: 20px 14px 24px;
+        border-radius: 20px;
+    }
+
+    .start-screen h1 {
+        font-size: 1.8rem;
+    }
+
+    section.keyboard > button {
+        width: 36px;
+        height: 40px;
+    }
+
+    .scoreboard {
+        gap: 6px;
+    }
 }
 
-.question-text {
-    font-size: 1.1rem;
-    font-weight: 600;
-    margin: 0 0 6px;
+/* ================= Game page: fit to one screen ================= */
+
+main.game-screen {
+    max-width: 900px;
+    height: calc(100dvh - 60px);
+    min-height: 520px;
+    justify-content: space-between;
+    padding: 16px 24px 18px;
 }
 
-.question-hint {
-    font-size: 0.85rem;
-    opacity: 0.7;
-    margin: 0;
-}
-
-.start-screen {
-    min-height: 80vh;
-    justify-content: center;
-    text-align: center;
-    gap: 12px;
-}
-
-.start-screen h1 {
-    font-size: 2rem;
-    color: #F9F4DA;
-    margin: 0;
-}
-
-.start-screen p {
-    max-width: 380px;
-    color: #8E8E8E;
-    margin: 0;
-}
-
-.start-screen .best-streak {
-    color: #FCBA29;
-    font-weight: 600;
-}
-
-.play-button {
-    margin-top: 16px;
-    background-color: #10A95B;
-    color: #F9F4DA;
-    border: 1px solid #D7D7D7;
-    border-radius: 6px;
-    width: 200px;
-    height: 48px;
-    font-size: 1.1rem;
-    font-weight: 600;
-    cursor: pointer;
-}
-
-.play-button:hover {
-    filter: brightness(1.1);
-}
-
-.scoreboard {
+/* Top bar: title left, scoreboard right corner */
+.topbar {
     display: flex;
-    gap: 10px;
-    margin-top: 16px;
+    justify-content: space-between;
+    align-items: flex-start;
+    width: 100%;
+    gap: 16px;
 }
 
-.scoreboard > div {
+.topbar-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.game-screen header {
+    text-align: left;
+}
+
+.game-screen header > h1 {
+    margin: 0;
+    font-size: 1.35rem;
+}
+
+.game-screen header > p {
+    display: none;
+}
+
+.game-screen .player-name {
+    margin: 6px 0 0;
+}
+
+.game-screen .scoreboard {
+    display: flex;
+    width: auto;
+    gap: 8px;
+    margin-top: 0;
+}
+
+.game-screen .scoreboard > div {
+    min-width: 64px;
+    padding: 6px 10px;
+}
+
+/* Middle area: spreads everything evenly in the leftover height */
+.play-area {
     display: flex;
     flex-direction: column;
     align-items: center;
-    background-color: #323232;
-    border-radius: 6px;
-    padding: 6px 12px;
-    min-width: 70px;
+    justify-content: space-evenly;
+    flex: 1;
+    width: 100%;
+    min-height: 0;
 }
 
-.score-label {
-    font-size: 0.7rem;
-    color: #8E8E8E;
+.game-screen section.game-status {
+    min-height: 52px;
+    margin-block: 0;
 }
 
-.score-value {
-    font-size: 1.1rem;
-    font-weight: 700;
-    color: #F9F4DA;
+.game-screen .question-card {
+    max-width: 640px;
+    margin: 0;
+    padding: 12px 18px;
 }
 
-.controls {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    margin-top: 16px;
+.game-screen section.language-chips {
+    margin-bottom: 0;
 }
 
-.control-button {
-    border: 1px solid #D7D7D7;
-    border-radius: 4px;
-    width: 110px;
-    height: 38px;
-    cursor: pointer;
+.game-screen section.word {
+    margin-bottom: 0;
+}
+
+.game-screen section.word > span {
+    width: clamp(30px, 4.5vw, 48px);
+    height: clamp(38px, 7vh, 54px);
+}
+
+.game-screen section.keyboard {
+    max-width: 640px;
+    margin-bottom: 0;
+}
+
+.game-screen section.keyboard > button {
+    width: clamp(36px, 4vw, 46px);
+    height: clamp(34px, 5.5vh, 44px);
+}
+
+/* Hint, New Game, Exit in one row */
+.game-screen .controls {
+    margin-top: 0;
+    align-items: center;
+}
+
+.game-screen button.new-game {
+    width: 170px;
+    height: 40px;
+    margin: 0;
     font-size: 0.9rem;
 }
 
-.control-button.hint {
-    background-color: #FCBA29;
+/* Phones: stack the top bar */
+@media (max-width: 600px) {
+    main.game-screen {
+        padding: 14px 12px 16px;
+    }
+
+    .topbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .game-screen .scoreboard {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 6px;
+    }
+
+    .game-screen .scoreboard > div {
+        min-width: 0;
+    }
 }
 
-.control-button.exit {
-    background-color: #EC5D49;
-    color: #F9F4DA;
+/* ================= Categories ================= */
+
+.category-picker {
+    width: 100%;
+    max-width: 420px;
 }
 
-.control-button:disabled {
-    cursor: not-allowed;
-    opacity: 0.5;
+.category-title {
+    margin: 0 0 8px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.category-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.category-chip {
+    padding: 8px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--card-border);
+    border-radius: 999px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s, border-color 0.15s;
+}
+
+.category-chip:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.category-chip.selected {
+    color: #1b1530;
+    background: var(--amber);
+    border-color: var(--amber);
+    box-shadow: 0 4px 14px rgba(252, 186, 41, 0.4);
+}
+
+.category-badge {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 2px 10px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: var(--amber);
+    background: rgba(252, 186, 41, 0.14);
+    border: 1px solid rgba(252, 186, 41, 0.35);
+    border-radius: 999px;
+}
+
+/* ================= Sound ================= */
+
+.topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mute-button {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.mute-button:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 600px) {
+    .topbar-right {
+        justify-content: space-between;
+    }
+
+    .topbar-right .scoreboard {
+        flex: 1;
+    }
 }

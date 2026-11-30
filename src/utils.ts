@@ -1,7 +1,12 @@
 import { questions } from "./questions"
-import type { Question } from "./questions"
+import type { CategoryChoice, Question } from "./questions"
 
-export function getRandomQuestion(): Question {
-    const randomIndex: number = Math.floor(Math.random() * questions.length)
-    return questions[randomIndex]
+export function getRandomQuestion(category: CategoryChoice = "all"): Question {
+    const pool: Question[] =
+        category === "all"
+            ? questions
+            : questions.filter((q: Question): boolean => q.category === category)
+
+    const randomIndex: number = Math.floor(Math.random() * pool.length)
+    return pool[randomIndex]
 }
