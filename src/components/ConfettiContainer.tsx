@@ -1,11 +1,8 @@
 import Confetti from "react-confetti"
 import type {JSX} from 'react'
 
-/*
-CHALLENGE: Explictly type the ConfettiContainer component's return value
-*/
 
-export default function ConfettiContainer({ isGameWon }):JSX.Element | null {
+export default function ConfettiContainer({ isGameWon }:{isGameWon:boolean}):JSX.Element | null {
     if (!isGameWon) {
         return null
     }
