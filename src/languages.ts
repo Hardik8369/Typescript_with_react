@@ -1,9 +1,4 @@
-/*
-CHALLENGE: Type this 'languages' array
-HINT: There are 2 valid ways you can do this
-*/
-
-type Language = {
+export type Language = {
   name: string,
   backgroundColor: string,
   color: string
