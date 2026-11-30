@@ -1,10 +1,3 @@
-/*
-CHALLENGE 1: Somehow access the Language type in
-             `languages.ts` from `LanguageChips.tsx`
-CHALLENGE 2: Use it to type the languages prop
-CHALLENGE 3: Type the remaining props
-*/
-
 import { clsx } from "clsx"
 import type {JSX} from 'react'
 import type {Language} from '../languages'
@@ -15,13 +8,21 @@ type LanguageChipsProps = {
 }
 
 export default function LanguageChips({ languages, wrongGuessCount }:LanguageChipsProps):JSX.Element {
-    const languageElements = languages.map((lang, index) => {
-        const isLanguageLost = index < wrongGuessCount
-        const styles = {
+
+    /*
+    CHALLENGE 1: Type lang and index, the parameters of the callback function
+    CHALLENGE 2: Type the return value of the callback function
+    CHALLENGE 3: Type languageElements
+    */
+    const languageElements:JSX.Element[] = languages.map((lang:Language, index:number):JSX.Element => {
+
+        const isLanguageLost:boolean = index < wrongGuessCount
+        const styles:Omit<Language, "name"> = {
             backgroundColor: lang.backgroundColor,
             color: lang.color
         }
-        const className = clsx("chip", isLanguageLost && "lost")
+        const className:string = clsx("chip", isLanguageLost && "lost")
+        
         return (
             <span
                 className={className}
