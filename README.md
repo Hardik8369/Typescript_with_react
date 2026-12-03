@@ -2,7 +2,7 @@
 
 A general knowledge word-guessing game built with **React + TypeScript + Vite**. Read the question, guess the answer one letter at a time, and keep the programming world safe from Assembly. Every wrong guess knocks out a language. Make 8 wrong guesses and Assembly takes over!
 
-🔗 **Live demo:** [your-app-name.vercel.app](https://your-app-name.vercel.app)
+🔗 **Live demo:** [your-app-name.vercel.app](https://typescript-with-react-eight.vercel.app/)
 
 <!-- Add screenshots here after you take them:
 ![Start screen](./screenshots/start.png)
